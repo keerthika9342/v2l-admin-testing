@@ -1,0 +1,74 @@
+/* DM Sans and the light-theme palette are from the supplied Horizon UI reference. */
+@font-face {
+  font-family: 'Cricket DM Sans';
+  src: url('/fonts/cricket-dm-sans/DMSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cricket DM Sans';
+  src: url('/fonts/cricket-dm-sans/DMSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cricket DM Sans';
+  src: url('/fonts/cricket-dm-sans/DMSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+.cricket-ui {
+  --brand: #422afb;
+  --brand-hover: #3311db;
+  --soft: #f2efff;
+  --ink: #2b3674;
+  --muted: #5e6e93;
+  --canvas: #f4f7fe;
+  --line: #dce3f2;
+  --shadow: 0 8px 26px rgba(112,144,176,.12);
+  font-family: 'Cricket DM Sans', sans-serif;
+  color: var(--ink);
+}
+.cricket-ui :is(button,input,select,textarea,.atlas-root h2) { font-family: inherit; }
+.cricket-ui :is(h1,h2,h3,h4) { letter-spacing: -.025em; }
+.cricket-ui :is(.text-gray-800,.text-slate-800) { color: var(--ink); }
+.cricket-ui :is(.text-gray-500,.text-slate-600) { color: var(--muted); }
+.cricket-ui :is(.text-blue-600,.text-blue-700,.text-indigo-700) { color: var(--brand); }
+.cricket-ui :is(.bg-white.rounded-xl,.bg-white.rounded-2xl,.cricket-record,.cricket-district,.atlas-popup,.atlas-results) {
+  border-radius: 20px;
+  border-color: var(--line);
+  background-color: white;
+  box-shadow: var(--shadow);
+}
+.cricket-ui .cricket-record { padding: 20px; }
+.cricket-ui .cricket-record h4,.cricket-ui .cricket-district strong { font-size: 1.0625rem; font-weight: 700; color: var(--ink); }
+.cricket-ui .cricket-district-icon { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%; background:var(--soft); color:var(--brand); }
+.cricket-ui :is(.cricket-district,.cricket-record):hover { border-color:#ab9eff; box-shadow:0 10px 28px #6155a822; }
+.cricket-ui :is(button,a).rounded-lg { border-radius:16px; }
+.cricket-ui :is(button.bg-blue-600,a.bg-indigo-700) { background:var(--brand); color:white; }
+.cricket-ui :is(button.bg-blue-600,a.bg-indigo-700):hover { background:var(--brand-hover); }
+.cricket-ui button.bg-blue-600:disabled { opacity:.55; }
+.cricket-ui :is(button.bg-blue-50,button.bg-indigo-50) { color:var(--brand); background:var(--soft); border-color:#c8beff; }
+.cricket-ui :is(a,button,summary,select):focus-visible { outline:3px solid #8878ed; outline-offset:2px; }
+.cricket-ui .district-atlas { --wire:#9caed0; --ink:#2b3674; background:var(--canvas); border:1px solid var(--line); border-radius:20px; }
+.cricket-ui .atlas-root { border-radius:20px; background:var(--ink); }
+.cricket-ui .atlas-root h2 { font-weight:700; }
+.cricket-ui .atlas-trophy { color:white; background:#ffffff22; border-radius:14px; }
+.cricket-ui .atlas-division-head { background:#eae7ff; color:#3927ae; border-color:#c5bcf3; border-radius:16px; }
+.cricket-ui .atlas-taluk header { background:#e1f4ed; color:#215c4d; border-color:#b8ddd0; border-radius:16px; }
+.cricket-ui .atlas-taluk a { background:white; border-color:var(--line); border-radius:12px; color:var(--ink); }
+.cricket-ui .atlas-taluk a svg { color:var(--brand); }
+.cricket-ui .atlas-taluk a:hover,.cricket-ui .atlas-results li > :is(a,button):hover { background:var(--soft); border-color:#c1b6fd; }
+.cricket-ui .atlas-controls [role=group] { border-color:var(--line); background:white; border-radius:18px; }
+.cricket-ui .atlas-controls button { border-radius:16px; }
+.cricket-ui .atlas-controls button[aria-pressed=true] { background:var(--brand); color:white; }
+.cricket-ui .atlas-finder { border-radius:24px; background:white; color:var(--muted); border-color:var(--line); }
+.cricket-ui .atlas-finder:focus-within { border-color:var(--brand); box-shadow:0 0 0 3px #422afb18; }
+.cricket-ui :is(.atlas-finder button,.atlas-popup > header button) { border-radius:16px; color:var(--brand); background:var(--soft); }
+.cricket-ui .atlas-results li > :is(a,button) { border-color:var(--line); background:var(--canvas); border-radius:14px; }
+.cricket-ui .atlas-results small { color:var(--muted); }
+.cricket-ui .atlas-popup { color:var(--ink); }
+.cricket-ui .atlas-popup article > header { background:var(--soft); border-color:#d9d1ff; border-radius:16px; }
+@media (prefers-reduced-motion:no-preference) {
+  .cricket-ui :is(button,a) { transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease; }
+}
